@@ -120,7 +120,10 @@ nav.scrolled{background:rgba(245,240,232,0.98);box-shadow:0 4px 24px rgba(26,20,
 }
 .hero-bg{
   position:absolute;inset:0;
-  background:linear-gradient(135deg, var(--dark) 0%, #2D1F14 40%, #3D2B1A 100%);
+background: linear-gradient(rgba(26,20,16,0.7), rgba(26,20,16,0.7)), url('https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=1600&q=90&auto=format&amp;fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
 .hero-texture{
   position:absolute;inset:0;opacity:0.04;
