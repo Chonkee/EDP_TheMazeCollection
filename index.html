@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Maze Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div style="text-align:center;">
+    <div class="loader-logo">The Maze</div>
+    <div class="loader-line"></div>
+  </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div id="notif"></div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay"></div>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">The <span>Maze</span></a>
+  <div class="nav-links" id="nav-links">
+    <a href="#products" onclick="scrollTo('#products')">Products</a>
+    <a href="#about" onclick="scrollTo('#about')">About Us</a>
+    <a href="#video-section">Lookbook</a>
+  </div>
+  <div class="nav-actions">
+    <button class="nav-btn" id="search-btn" title="Search" aria-label="Search">🔍</button>
+    <button class="nav-btn" id="auth-btn" title="Account" aria-label="Account">👤</button>
+    <button class="nav-btn" id="cart-btn" title="Cart" aria-label="Cart">
+      🛍️<span class="cart-count" id="cart-count">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div id="mobile-nav">
+  <ul class="mobile-nav-links">
+    <li><a href="#products" onclick="closeMobileNav()">Products</a></li>
+    <li><a href="#about" onclick="closeMobileNav()">About Us</a></li>
+    <li><a href="#video-section" onclick="closeMobileNav()">Lookbook</a></li>
+    <li><a href="#" onclick="closeMobileNav();openAuth()">Account</a></li>
+  </ul>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ New Season Arrivals 2026</div>
+    <h1 class="hero-title">Where Every Bag<br>Tells a <em>Story</em></h1>
+    <p class="hero-sub">Handcrafted luxury bags for the discerning collector. Each piece a labyrinth of texture, craft, and character.</p>
+    <div class="hero-cta">
+      <a href="#products" class="btn-primary">Explore Collection</a>
+      <a href="#about" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>↓</span>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- BANNER STRIP -->
+<div class="banner-strip">
+  <div class="banner-track" id="banner-track">
+    <div class="banner-item"><span>★</span> Limited Edition Drop</div>
+    <div class="banner-item"><span>✦</span> New Releases This Week</div>
+    <div class="banner-item"><span>★</span> Free Shipping Over ₱5,000</div>
+    <div class="banner-item"><span>✦</span> Handcrafted Luxury</div>
+    <div class="banner-item"><span>★</span> Summer Sale — Up to 30% Off</div>
+    <div class="banner-item"><span>✦</span> Members Exclusive Access</div>
+    <div class="banner-item"><span>★</span> Limited Edition Drop</div>
+    <div class="banner-item"><span>✦</span> New Releases This Week</div>
+    <div class="banner-item"><span>★</span> Free Shipping Over ₱5,000</div>
+    <div class="banner-item"><span>✦</span> Handcrafted Luxury</div>
+    <div class="banner-item"><span>★</span> Summer Sale — Up to 30% Off</div>
+    <div class="banner-item"><span>✦</span> Members Exclusive Access</div>
+  </div>
+</div>
+
+<!-- ══════════ COLLECTION BANNERS ══════════ -->
+<section id="collections" style="padding-bottom:0;">
+  <div class="section-header">
+    <div class="section-header-left">
+      <div class="section-label">Curated for You</div>
+      <h2 class="section-title">Featured Collections</h2>
+    </div>
+  </div>
+  <div class="collection-banners reveal">
+    <div class="coll-banner" onclick="filterCategory('tote')">
+      <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80" alt="Tote Collection" loading="lazy">
+      <div class="coll-banner-overlay">
+        <span class="coll-badge">Limited Edition</span>
+        <div class="coll-banner-title">The Tote Edit</div>
+      </div>
+    </div>
+    <div class="coll-banner" onclick="filterCategory('crossbody')">
+      <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&q=80" alt="Crossbody" loading="lazy">
+      <div class="coll-banner-overlay">
+        <span class="coll-badge">New Release</span>
+        <div class="coll-banner-title">Crossbody Series</div>
+      </div>
+    </div>
+    <div class="coll-banner" onclick="filterCategory('clutch')">
+      <img src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=500&q=80" alt="Clutch" loading="lazy">
+      <div class="coll-banner-overlay">
+        <span class="coll-badge">Bestseller</span>
+        <div class="coll-banner-title">Evening Clutches</div>
+      </div>
+    </div>
+    <div class="coll-banner" onclick="filterCategory('backpack')">
+      <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80" alt="Backpack" loading="lazy">
+      <div class="coll-banner-overlay">
+        <span class="coll-badge">Sale</span>
+        <div class="coll-banner-title">Travel Backpacks</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PRODUCTS ══════════ -->
+<section id="products">
+  <div class="section-header reveal">
+    <div class="section-header-left">
+      <div class="section-label">Our Catalogue</div>
+      <h2 class="section-title">All Products</h2>
+      <p class="section-sub">Each piece is a testament to craftsmanship — made to last, designed to impress.</p>
+    </div>
+    <a href="#" class="view-all" id="clear-filter" style="display:none" onclick="clearFilter()">← Show All</a>
+  </div>
+  <!-- Filter pills -->
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px;" id="filter-pills">
+    <button onclick="filterCategory('')" class="filter-pill active" data-cat="">All</button>
+    <button onclick="filterCategory('tote')" class="filter-pill" data-cat="tote">Tote</button>
+    <button onclick="filterCategory('crossbody')" class="filter-pill" data-cat="crossbody">Crossbody</button>
+    <button onclick="filterCategory('clutch')" class="filter-pill" data-cat="clutch">Clutch</button>
+    <button onclick="filterCategory('backpack')" class="filter-pill" data-cat="backpack">Backpack</button>
+    <button onclick="filterCategory('shoulder')" class="filter-pill" data-cat="shoulder">Shoulder</button>
+  </div>
+  <style>
+  .filter-pill{background:none;border:1px solid var(--border);padding:7px 16px;cursor:pointer;border-radius:20px;font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--dark);transition:all 0.2s;}
+  .filter-pill:hover,.filter-pill.active{background:var(--dark);color:var(--cream);border-color:var(--dark);}
+  </style>
+  <div class="products-grid reveal" id="products-grid"></div>
+</section>
+
+<!-- ══════════ PARALLAX ══════════ -->
+<div id="parallax">
+  <div class="parallax-bg" id="parallax-bg"></div>
+  <div class="parallax-pattern"></div>
+  <div class="parallax-overlay"></div>
+  <div class="parallax-content reveal">
+    <div class="section-label" style="color:var(--gold);text-align:center;margin-bottom:12px;">Crafted With Purpose</div>
+    <h2 class="section-title" style="color:var(--cream);text-align:center;">Every Stitch, a Promise</h2>
+    <p class="section-sub" style="text-align:center;color:rgba(245,240,232,0.65);">We source only the finest leathers and fabrics, ensuring each bag is a timeless investment piece that tells your story for years to come.</p>
+    <div style="text-align:center;margin-top:28px;">
+      <a href="#products" class="btn-primary">Shop the Collection</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ VIDEO LOOKBOOK ══════════ -->
+<section id="video-section">
+  <div class="section-header reveal">
+    <div class="section-header-left">
+      <div class="section-label">Lookbook 2026</div>
+      <h2 class="section-title">See it in Motion</h2>
+      <p class="section-sub">Watch our latest collection come alive. Every piece, every angle.</p>
+    </div>
+  </div>
+  <div class="video-wrap reveal">
+    <video id="main-video" src="themazecollection.mp4" loop preload="metadata"></video>
+    <div class="video-cover" id="video-cover">
+      <button class="play-btn" id="play-btn">▶</button>
+    </div>
+    <div class="video-status" id="video-status">● Ready</div>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-stack reveal">
+      <img class="about-img-main" src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80" alt="About" loading="lazy">
+      <img class="about-img-accent" src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=400&q=80" alt="Craft" loading="lazy">
+    </div>
+    <div class="reveal">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">Born from a Labyrinth<br>of Ideas</h2>
+      <p class="section-sub">The Maze Collection was founded in 2018 by artisans who believe that a bag is more than an accessory — it's a statement of who you are. Our pieces navigate the intersection of tradition and modernity.</p>
+      <div class="about-stat">
+        <div class="about-stat-item">
+          <div class="stat-num">8+</div>
+          <div class="stat-label">Years of Craft</div>
+        </div>
+        <div class="about-stat-item">
+          <div class="stat-num">12K</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="about-stat-item">
+          <div class="stat-num">150+</div>
+          <div class="stat-label">Unique Designs</div>
+        </div>
+      </div>
+      <div style="margin-top:32px;">
+        <a href="#products" class="btn-primary">Shop Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">The <span>Maze</span></div>
+      <p class="footer-desc">Luxury handcrafted bags for those who find beauty in complexity. Each piece is a journey.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Collections</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="filterCategory('tote')">Tote Bags</a></li>
+        <li><a href="#" onclick="filterCategory('crossbody')">Crossbody</a></li>
+        <li><a href="#" onclick="filterCategory('clutch')">Clutches</a></li>
+        <li><a href="#" onclick="filterCategory('backpack')">Backpacks</a></li>
+        <li><a href="#" onclick="filterCategory('shoulder')">Shoulder Bags</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Company</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#video-section">Lookbook</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Support</div>
+      <ul class="footer-links">
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 The Maze Collection. All rights reserved.</div>
+    <div class="socials">
+      <a href="#" class="social-link" aria-label="Instagram">📸</a>
+      <a href="#" class="social-link" aria-label="Facebook">📘</a>
+      <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+      <a href="#" class="social-link" aria-label="Pinterest">📌</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════ SEARCH SIDEBAR ══════════ -->
+<div id="search-sidebar">
+  <button class="search-close" id="search-close" aria-label="Close search">✕</button>
+  <div class="search-inner">
+    <div class="search-label">What are you looking for?</div>
+    <div class="search-input-wrap">
+      <input type="text" class="search-input" id="search-input" placeholder="Search bags, styles, collections...">
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+
+<!-- ══════════ CART SIDEBAR ══════════ -->
+<div id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-title">Shopping Cart</div>
+    <button class="sidebar-close" id="cart-close" aria-label="Close cart">✕</button>
+  </div>
+  <div class="sidebar-body" id="cart-body"></div>
+  <div class="sidebar-footer">
+    <div class="cart-summary" id="cart-summary"></div>
+    <button class="checkout-btn" id="checkout-btn">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- ══════════ AUTH MODAL ══════════ -->
+<div class="modal" id="auth-modal">
+  <div class="overlay" style="position:fixed;z-index:-1;" onclick="closeAuth()"></div>
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeAuth()" aria-label="Close">✕</button>
+    <div class="modal-logo">The <span>Maze</span></div>
+    <div class="modal-sub">Your luxury destination</div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+      <button class="tab-btn" onclick="switchTab('signup')">Register</button>
+    </div>
+    <!-- Login -->
+    <div class="tab-panel active" id="tab-login">
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" id="login-email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" id="login-pass" placeholder="••••••••">
+      </div>
+      <button class="form-submit" onclick="handleLogin()">Sign In</button>
+      <p class="form-note">Demo: admin@maze.com / admin123 &nbsp;|&nbsp; user@maze.com / user123</p>
+    </div>
+    <!-- Signup -->
+    <div class="tab-panel" id="tab-signup">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-input" id="signup-fname" placeholder="Maria">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-input" id="signup-lname" placeholder="Santos">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" id="signup-email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" id="signup-pass" placeholder="At least 6 characters">
+      </div>
+      <button class="form-submit" onclick="handleSignup()">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PRODUCT MODAL ══════════ -->
+<div class="modal" id="product-modal">
+  <div class="overlay" style="position:fixed;z-index:-1;" onclick="closeProductModal()"></div>
+  <div class="modal-box" style="max-width:800px;padding:0;overflow:hidden;">
+    <button class="modal-close" onclick="closeProductModal()" style="z-index:10;" aria-label="Close">✕</button>
+    <div class="product-modal-grid">
+      <div class="product-modal-imgs">
+        <img id="pm-img" src="" alt="" style="width:100%;height:100%;object-fit:cover;min-height:400px;">
+      </div>
+      <div class="product-modal-info">
+        <div class="product-modal-category" id="pm-cat"></div>
+        <div class="product-modal-name" id="pm-name"></div>
+        <div class="product-modal-price" id="pm-price"></div>
+        <div class="product-modal-desc" id="pm-desc"></div>
+        <span class="option-label">Color</span>
+        <div class="color-options" id="pm-colors"></div>
+        <span class="option-label">Size</span>
+        <div class="size-options" id="pm-sizes"></div>
+        <div class="qty-row">
+          <span class="option-label" style="margin:0;">Quantity</span>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeModalQty(-1)">−</button>
+            <span class="qty-num" id="pm-qty">1</span>
+            <button class="qty-btn" onclick="changeModalQty(1)">+</button>
+          </div>
+        </div>
+        <button class="add-to-cart" style="padding:13px;font-size:0.78rem;" onclick="addFromModal()">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TRANSACTION PAGE ══════════ -->
+<div id="transaction-page">
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(245,240,232,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,60px);height:72px;">
+    <button onclick="closeTransaction()" style="background:none;border:none;cursor:pointer;font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--dark);">← Back to Shop</button>
+    <div class="nav-logo">The <span style="color:var(--brown);">Maze</span></div>
+    <div style="width:120px;"></div>
+  </nav>
+  <div class="transaction-wrap">
+    <div class="transaction-steps">
+      <div class="step-item">
+        <div class="step-num active" id="step-1-num">1</div>
+        <div class="step-label active" id="step-1-label">Customize</div>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step-item">
+        <div class="step-num" id="step-2-num">2</div>
+        <div class="step-label" id="step-2-label">Shipping</div>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step-item">
+        <div class="step-num" id="step-3-num">3</div>
+        <div class="step-label" id="step-3-label">Payment</div>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step-item">
+        <div class="step-num" id="step-4-num">4</div>
+        <div class="step-label" id="step-4-label">Review</div>
+      </div>
+    </div>
+    <div class="transaction-grid">
+      <div>
+        <!-- Step 1: Customize -->
+        <div id="txn-step-1">
+          <div class="transaction-main">
+            <div class="section-form-title">Customize Your Items</div>
+            <div id="txn-items-list"></div>
+          </div>
+          <div class="step-nav">
+            <button class="btn-back" onclick="closeTransaction()">← Back to Cart</button>
+            <button class="btn-next" onclick="goToStep(2)">Shipping Details →</button>
+          </div>
+        </div>
+        <!-- Step 2: Shipping -->
+        <div id="txn-step-2" style="display:none;">
+          <div class="transaction-main">
+            <div class="section-form-title">Shipping Details</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">First Name</label>
+                <input type="text" class="form-input" id="sh-fname" placeholder="Maria">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Last Name</label>
+                <input type="text" class="form-input" id="sh-lname" placeholder="Santos">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" id="sh-email" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-input" id="sh-phone" placeholder="+63 912 345 6789">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Street Address</label>
+              <input type="text" class="form-input" id="sh-addr" placeholder="123 Rizal Street">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">City</label>
+                <input type="text" class="form-input" id="sh-city" placeholder="Makati City">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Province</label>
+                <input type="text" class="form-input" id="sh-prov" placeholder="Metro Manila">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">ZIP Code</label>
+                <input type="text" class="form-input" id="sh-zip" placeholder="1200">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Shipping Method</label>
+                <select class="form-input" id="sh-method">
+                  <option value="standard">Standard (3-5 days) — ₱120</option>
+                  <option value="express">Express (1-2 days) — ₱280</option>
+                  <option value="overnight">Overnight — ₱450</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="step-nav">
+            <button class="btn-back" onclick="goToStep(1)">← Customize</button>
+            <button class="btn-next" onclick="goToStep(3)">Payment →</button>
+          </div>
+        </div>
+        <!-- Step 3: Payment -->
+        <div id="txn-step-3" style="display:none;">
+          <div class="transaction-main">
+            <div class="section-form-title">Payment Details</div>
+            <div class="payment-methods">
+              <div class="pay-method active" onclick="selectPayment(this,'card')" data-method="card">
+                <div class="pay-method-icon">💳</div>
+                <div class="pay-method-name">Credit Card</div>
+              </div>
+              <div class="pay-method" onclick="selectPayment(this,'gcash')" data-method="gcash">
+                <div class="pay-method-icon">📱</div>
+                <div class="pay-method-name">GCash</div>
+              </div>
+              <div class="pay-method" onclick="selectPayment(this,'cod')" data-method="cod">
+                <div class="pay-method-icon">💵</div>
+                <div class="pay-method-name">Cash on Delivery</div>
+              </div>
+            </div>
+            <div id="card-fields">
+              <div class="form-group">
+                <label class="form-label">Cardholder Name</label>
+                <input type="text" class="form-input" id="py-name" placeholder="MARIA S. SANTOS">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Card Number</label>
+                <input type="text" class="form-input" id="py-card" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Expiry Date</label>
+                  <input type="text" class="form-input" id="py-exp" placeholder="MM / YY" maxlength="7" oninput="formatExpiry(this)">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">CVV</label>
+                  <input type="text" class="form-input" id="py-cvv" placeholder="•••" maxlength="4">
+                </div>
+              </div>
+            </div>
+            <div id="gcash-fields" style="display:none;">
+              <div class="form-group">
+                <label class="form-label">GCash Number</label>
+                <input type="tel" class="form-input" placeholder="+63 912 345 6789">
+              </div>
+              <p style="font-size:0.85rem;color:rgba(26,20,16,0.5);margin-top:8px;">You will receive an OTP to confirm payment.</p>
+            </div>
+            <div id="cod-fields" style="display:none;">
+              <div style="background:rgba(139,94,60,0.06);border:1px solid var(--border);padding:16px;border-radius:var(--radius);">
+                <p style="font-size:0.9rem;line-height:1.7;color:rgba(26,20,16,0.7);">Pay in cash when your order arrives. Please prepare the exact amount. Our courier will issue a receipt upon delivery.</p>
+              </div>
+            </div>
+          </div>
+          <div class="step-nav">
+            <button class="btn-back" onclick="goToStep(2)">← Shipping</button>
+            <button class="btn-next" onclick="goToStep(4)">Review Order →</button>
+          </div>
+        </div>
+        <!-- Step 4: Review -->
+        <div id="txn-step-4" style="display:none;">
+          <div class="transaction-main">
+            <div class="section-form-title">Review Your Order</div>
+            <div id="review-content"></div>
+          </div>
+          <div class="step-nav">
+            <button class="btn-back" onclick="goToStep(3)">← Payment</button>
+            <button class="btn-next" style="background:var(--brown);" onclick="showOrderConfirm()">Place Order ✓</button>
+          </div>
+        </div>
+      </div>
+      <!-- Summary -->
+      <div class="transaction-summary">
+        <div class="summary-title">Order Summary</div>
+        <div id="txn-summary-items"></div>
+        <div class="summary-divider"></div>
+        <div id="txn-summary-totals"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CONFIRM OVERLAYS ══════════ -->
+<div class="confirm-overlay" id="order-confirm-overlay">
+  <div class="confirm-box">
+    <div class="confirm-icon">🛍️</div>
+    <div class="confirm-title">Place Your Order?</div>
+    <div class="confirm-sub">Once confirmed, your order will be processed and you'll receive a confirmation email shortly.</div>
+    <div class="confirm-actions">
+      <button class="btn-back" onclick="closeOrderConfirm()">Cancel</button>
+      <button class="btn-next" onclick="completeOrder()">Yes, Place Order</button>
+    </div>
+  </div>
+</div>
+
+<div class="confirm-overlay" id="remove-confirm-overlay">
+  <div class="confirm-box">
+    <div class="confirm-icon">🗑️</div>
+    <div class="confirm-title">Remove Item?</div>
+    <div class="confirm-sub">Are you sure you want to remove this item from your cart?</div>
+    <div class="confirm-actions">
+      <button class="btn-back" onclick="closeRemoveConfirm()">Cancel</button>
+      <button class="btn-next" style="background:var(--rust);" onclick="confirmRemove()">Remove</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ADMIN PANEL ══════════ -->
+<div id="admin-panel">
+  <div class="admin-layout">
+    <!-- Admin Sidebar -->
+    <div class="admin-sidebar">
+      <div class="admin-logo">
+        The Maze
+        <span>Admin Dashboard</span>
+      </div>
+      <nav class="admin-nav">
+        <button class="admin-nav-item active" onclick="adminTab('dashboard')">
+          <span class="nav-icon">📊</span> Dashboard
+        </button>
+        <button class="admin-nav-item" onclick="adminTab('products')">
+          <span class="nav-icon">👜</span> Products
+        </button>
+        <button class="admin-nav-item" onclick="adminTab('orders')">
+          <span class="nav-icon">📦</span> Orders
+        </button>
+        <button class="admin-nav-item" onclick="adminTab('users')">
+          <span class="nav-icon">👥</span> Customers
+        </button>
+        <button class="admin-nav-item" onclick="adminTab('reports')">
+          <span class="nav-icon">📋</span> Reports
+        </button>
+        <button class="admin-nav-item" style="margin-top:auto;border-top:1px solid rgba(245,240,232,0.08);" onclick="closeAdmin()">
+          <span class="nav-icon">🚪</span> Exit Admin
+        </button>
+      </nav>
+    </div>
+    <!-- Admin Main -->
+    <div class="admin-main">
+      <!-- Dashboard -->
+      <div id="admin-dashboard" class="admin-tab-panel active">
+        <div class="admin-header">
+          <div>
+            <div class="admin-header-title">Dashboard</div>
+            <div class="admin-header-sub">Welcome back, Admin — here's what's happening</div>
+          </div>
+          <div style="font-family:'Space Mono',monospace;font-size:0.7rem;color:rgba(26,20,16,0.4);" id="admin-date"></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-label">Total Revenue</div>
+            <div class="stat-card-value" id="stat-revenue">₱0</div>
+            <div class="stat-card-trend">↑ 18.3% this month</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">Total Orders</div>
+            <div class="stat-card-value" id="stat-orders">0</div>
+            <div class="stat-card-trend">↑ 12.5% this month</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">Products</div>
+            <div class="stat-card-value" id="stat-products">0</div>
+            <div class="stat-card-trend">Active listings</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">Customers</div>
+            <div class="stat-card-value">482</div>
+            <div class="stat-card-trend">↑ 5.1% this month</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div class="admin-section">
+            <div class="admin-section-header">
+              <div class="admin-section-title">Sales by Category</div>
+            </div>
+            <div class="admin-section-body" style="padding-top:16px;">
+              <div class="chart-bar-wrap" id="cat-chart"></div>
+            </div>
+          </div>
+          <div class="admin-section">
+            <div class="admin-section-header">
+              <div class="admin-section-title">Recent Orders</div>
+            </div>
+            <div class="admin-section-body">
+              <table class="admin-table" id="recent-orders-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Products -->
+      <div id="admin-products" class="admin-tab-panel">
+        <div class="admin-header">
+          <div>
+            <div class="admin-header-title">Products</div>
+            <div class="admin-header-sub">Manage your catalogue</div>
+          </div>
+          <button class="add-product-btn" onclick="openProductForm()">+ Add Product</button>
+        </div>
+        <div class="admin-section">
+          <div class="admin-section-body" style="padding-top:16px;overflow-x:auto;">
+            <table class="admin-table" id="admin-products-table"></table>
+          </div>
+        </div>
+      </div>
+      <!-- Orders -->
+      <div id="admin-orders" class="admin-tab-panel">
+        <div class="admin-header">
+          <div>
+            <div class="admin-header-title">Orders</div>
+            <div class="admin-header-sub">All customer orders</div>
+          </div>
+        </div>
+        <div class="admin-section">
+          <div class="admin-section-body" style="padding-top:16px;overflow-x:auto;">
+            <table class="admin-table" id="admin-orders-table"></table>
+          </div>
+        </div>
+      </div>
+      <!-- Users -->
+      <div id="admin-users" class="admin-tab-panel">
+        <div class="admin-header">
+          <div>
+            <div class="admin-header-title">Customers</div>
+            <div class="admin-header-sub">Registered user accounts</div>
+          </div>
+        </div>
+        <div class="admin-section">
+          <div class="admin-section-body" style="padding-top:16px;overflow-x:auto;">
+            <table class="admin-table" id="admin-users-table"></table>
+          </div>
+        </div>
+      </div>
+      <!-- Reports -->
+      <div id="admin-reports" class="admin-tab-panel">
+        <div class="admin-header">
+          <div>
+            <div class="admin-header-title">Reports</div>
+            <div class="admin-header-sub">Generate & export business reports</div>
+          </div>
+          <button class="add-product-btn" onclick="generateReport()">Generate Report</button>
+        </div>
+        <div class="admin-section">
+          <div class="admin-section-header"><div class="admin-section-title">Sales Summary Report</div></div>
+          <div class="admin-section-body">
+            <div class="report-wrap" id="report-content"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PRODUCT FORM MODAL ══════════ -->
+<div class="modal" id="product-form-modal">
+  <div class="overlay" style="position:fixed;z-index:-1;" onclick="closeProductForm()"></div>
+  <div class="modal-box" style="max-width:560px;">
+    <button class="modal-close" onclick="closeProductForm()" aria-label="Close">✕</button>
+    <div class="modal-logo" style="font-size:1.1rem;margin-bottom:4px;" id="product-form-title">Add New Product</div>
+    <div class="modal-sub" style="margin-bottom:24px;">Fill in product details below</div>
+    <input type="hidden" id="pf-id">
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Product Name</label>
+        <input type="text" class="form-input" id="pf-name" placeholder="Milano Tote">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-input" id="pf-cat">
+          <option value="tote">Tote</option>
+          <option value="crossbody">Crossbody</option>
+          <option value="clutch">Clutch</option>
+          <option value="backpack">Backpack</option>
+          <option value="shoulder">Shoulder</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Price (₱)</label>
+        <input type="number" class="form-input" id="pf-price" placeholder="2500">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Original Price (₱)</label>
+        <input type="number" class="form-input" id="pf-orig" placeholder="3200">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Badge</label>
+      <select class="form-input" id="pf-badge">
+        <option value="">None</option>
+        <option value="new">New</option>
+        <option value="sale">Sale</option>
+        <option value="limited">Limited</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea class="form-input" id="pf-desc" placeholder="Product description..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Image URL</label>
+      <input type="text" class="form-input" id="pf-img" placeholder="https://...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Colors (comma separated hex)</label>
+      <input type="text" class="form-input" id="pf-colors" placeholder="#8B5E3C, #1A1410, #C9A84C">
+    </div>
+    <button class="form-submit" onclick="saveProduct()">Save Product</button>
+  </div>
+</div>
+
+<!-- ══════════ DELETE PRODUCT CONFIRM ══════════ -->
+<div class="confirm-overlay" id="del-product-overlay">
+  <div class="confirm-box">
+    <div class="confirm-icon">⚠️</div>
+    <div class="confirm-title">Delete Product?</div>
+    <div class="confirm-sub">This action cannot be undone. The product will be permanently removed from your catalogue.</div>
+    <div class="confirm-actions">
+      <button class="btn-back" onclick="closeDelProduct()">Cancel</button>
+      <button class="btn-next" style="background:var(--rust);" onclick="confirmDelProduct()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
